@@ -1,0 +1,11 @@
+'''Welcome to the ig-json-schema wiki!'''
+
+This schema defines a representation for [https://arxiv.org/abs/2008.08937 Institutional Grammar 2.0]. It uses [https://json-schema.org/ JSON Schema Draft 6], a widely used standard for validating JSON files.
+
+This schema can be also used with [https://yaml.org/ YAML], which can be easily read and edited by humans.
+
+== User's manual ==
+* '''[[Getting started]]'''
+
+== Design principles ==
+TODO: strict vs permissive, what is it good and bad at
