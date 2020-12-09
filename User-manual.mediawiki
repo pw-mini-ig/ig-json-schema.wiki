@@ -124,7 +124,11 @@ Properties:
 
 ;Example
 <source lang="yaml">
-
+type: institutionalStatement
+constitutedEntity: The Council
+deontic: may
+constitutiveFunction: have
+constitutingProperty: an advisory committee
 </source>
 
 === Nesting statements ===
