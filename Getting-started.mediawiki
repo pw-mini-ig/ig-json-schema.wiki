@@ -76,6 +76,8 @@ IG JSON schema represents a '''tree'''. Any component of a statement '''must''' 
 Attempting to break this constraint will make the document unreadable for machines.
 
 == Statements ==
+In YAML terms, statements are objects with properties.
+
 === Institutional statements vs statements of fact ===
 Both regulative and constitutive statements have a mandatory property <code>type</code> that specifies whether this is an institutional statement or a statement of fact. This property can have either of two values:
 * <code>institutionalStatement</code>
@@ -85,6 +87,7 @@ Both regulative and constitutive statements have a mandatory property <code>type
 Properties:
 * <code>text</code> – '''required''', the text for this statement
 * <code>type</code> – '''required'''
+* <code>inversion</code> – true/false, whether the statement should be negated or not; default is false and you can omit this property if there is no negation
 * <code>attribute</code> – '''required''', component
 * <code>aim</code> – '''required''', component
 * <code>directObject</code>  – component
@@ -108,8 +111,49 @@ indirectObject: organic farmer
 ...
 
 === Nesting statements ===
+Any component can be a nested statement instead of just a plain text fragment. To do that, instead of specifying text in a component, simply describe a statement, indented by one level.
+
+;Example
+<source lang="yaml">
+type: institutionalStatement
+text: >
+  The State requires employers to provide notification to employees of the availability of
+  unemployment compensation at the time of separation from employment.
+attribute: The State
+aim: requires
+directObject:
+  type: institutionalStatement
+  text: >
+    employers to provide notification to employees of the availability of
+    unemployment compensation at the time of separation from employment.
+  attribute: employers
+  aim: to provide
+  directObject:
+    element: notification
+    properties:
+      - of the availability of unemployment compensation
+  indirectObject: to employees
+  activationCondition: at the time of separation from employment.
+</source>
 
 === Logical combinations of statements ===
+In every context where a statement may be used, one may also specify a logical combination of two or more statements. Thus, a logical combination can be used:
+* in the list of <code>statements</code> at the base of the document
+* instead of a nested statement
+* in the <code>orElse</code> statement property
+* inside other logical combination of statements.
+
+Thus, you can express any multi-level logical combination of statements like "(S1 AND S2) OR (S3 XOR S4)".
+
+A statement combination is an object with properties:
+* <code>text</code> – '''required''', the text for this statement combination
+* <code>logicalOperator</code> – '''required''', one of: <code>AND</code>, <code>OR</code>, <code>XOR</code>
+* <code>inversion</code> – true/false, whether the combination should be negated or not; default is false and you can omit this property if there is no negation
+* <code>statements</code> – an array of at least two statements
+* <code>orElse</code> – nested statement
+
+;Example
+
 
 == Components ==
 === Components with properties ===
