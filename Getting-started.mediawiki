@@ -151,7 +151,7 @@ A statement combination is an object with properties:
 * <code>text</code> – '''required''', the text for this statement combination
 * <code>logicalOperator</code> – '''required''', one of: <code>AND</code>, <code>OR</code>, <code>XOR</code>
 * <code>inversion</code> – true/false, whether the combination should be negated or not; default is false and you can omit this property if there is no negation
-* <code>statements</code> – an array of at least two statements
+* <code>statements</code> –  '''required''', an array of at least two statements
 * <code>orElse</code> – nested statement
 
 ;Example
@@ -243,3 +243,24 @@ directObject: revocation proceedings
 </source>
 
 === Logical combinations of components ===
+Similarly to statements, components can be combined logically. A logical component combination can be used in any context where a component may be used.
+A component combination is an object with properties:
+* <code>logicalOperator</code> – '''required''', one of: <code>AND</code>, <code>OR</code>, <code>XOR</code>
+* <code>components</code> –  '''required''', an array of at least two components
+
+;Example
+<source lang="yaml">
+type: institutionalStatement
+attribute:
+  logicalOperator: AND
+  components:
+    - Operators
+    - Certifiers
+deontic: must
+aim: comply
+directObject:
+  logicalOperator: AND
+  components:
+    - regulations
+    - best practices
+</source>
