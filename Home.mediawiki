@@ -4,8 +4,8 @@ This schema defines a representation for [https://arxiv.org/abs/2008.08937 Insti
 
 This schema can be also used with [https://yaml.org/ YAML], which can be easily read and edited by humans.
 
-== User's manual ==
-* '''[[Getting started]]'''
+== User manual ==
+* '''[[User manual]]'''
 
 == Design principles ==
 TODO: strict vs permissive, what is it good and bad at
