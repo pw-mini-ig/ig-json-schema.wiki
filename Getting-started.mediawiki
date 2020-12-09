@@ -1,9 +1,54 @@
 This guide is currently mostly just examples loosely thrown together. Before reading this, you may want to familiarize yourself with the [[schema variants|two variants of the IG JSON schema]].
 
-== The basics ==
-=== YAML format ===
-...
+== YAML format ==
+[https://yaml.org/ YAML] is a format designed for readability and most people that aren't scared of computers won't need any special training to read YAML files. Writing them is a bit trickier, so we compiled a set of hints to help users understand the format.
 
+=== Lists and objects ===
+There are two types of containers: lists and objects. '''Lists''' maintain order and their elements don't have names. They look like this:
+<source lang="yaml">
+someList:
+  - element 1
+  - another element
+</source>
+A hyphen (<code>-</code>) indicates the beginning of a list element.
+
+'''Objects''' do not maintain order and their elements have names. In other words, they are objects with some properties attached. For example:
+<source lang="yaml">
+person:
+  name: Alice
+  likes: Bob
+  owns: Cat
+</source>
+Notice the lack of hyphens here. <code>name</code>, <code>likes</code> and <code>owns</code> are properties of a single object.
+
+The real fun starts when you combine the two. What if we want a list of people that are objects, like Alice?
+<source lang="yaml">
+people:
+  - name: Alice
+    likes: Bob
+    owns: Cat
+  - name: Bob
+    likes: Alice
+</source>
+Here <code>people</code> is an array. A hyphen marks the start of an array element. After a hyphen we have a few properties that describe this object.
+
+=== Text ===
+Text in YAML can be simply put into the file without any special treatment. In some cases, for example when your text contains special characters like "#", the text has to be put inside double (" ") or single (' ') quotes.
+<source lang="yaml">
+someList:
+  - This is valid text
+  - 'This too, in single quotes'
+  - "And this, in double quotes"
+</source>
+
+If the text you want to include in the file is long, you may want to split it over a few lines. You can do that like so:
+<source lang="yaml">
+someProp: >
+  Long text can be split into multiple lines like so.
+  Don't worry, newlines here will be interpreted as spaces.
+</source>
+
+== The basics ==
 === Document structure ===
 At the beginning of the document, we have two properties: <code>text</code> and <code>statements</code>. The first one contains all text in the annotated document. The second one is a list of independent statements. Each of these statements can be logical combinations of statements and can contain nested statements. Thus, you can think of them as ''trees'' and the entire document is a ''forest''.
 
