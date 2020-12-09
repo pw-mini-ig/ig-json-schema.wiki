@@ -49,7 +49,6 @@ someProp: >
 </source>
 
 == The basics ==
-=== Document structure ===
 At the beginning of the document, we have two properties: <code>text</code> and <code>statements</code>. The first one contains all text in the annotated document. The second one is a list of independent statements. Each of these statements can be logical combinations of statements and can contain nested statements. Thus, you can think of them as ''trees'' and the entire document is a ''forest''.
 
 ;Example (permissive)
@@ -71,4 +70,18 @@ statements:
     directObject: tax return forms.
 </source>
 
+== Statements ==
 === Regulative statements ===
+
+=== Constitutive statements ===
+
+=== Institutional statements vs statements of fact ===
+
+=== Nesting statements ===
+
+=== Logical combinations of statements ===
+
+== Components ==
+=== Components with properties ===
+
+=== Logical combinations of components ===
