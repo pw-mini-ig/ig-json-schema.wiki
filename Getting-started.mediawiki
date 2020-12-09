@@ -223,5 +223,23 @@ directObject:
 </source>
 
 ;Example – nested properties
+<source lang="yaml">
+type: institutionalStatement
+text: >
+  Program managers who believe that an operation has violated the Act
+  may pursue revocation proceedings.
+attribute:
+  element: Program managers
+  properties:
+    - element: who believe
+      properties:
+        - type: statementOfFact
+          attribute: a certified operation
+          aim: has violated
+          directObject: the Act
+deontic: may
+aim: pursue
+directObject: revocation proceedings
+</source>
 
 === Logical combinations of components ===
