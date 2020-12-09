@@ -1,5 +1,5 @@
 * [[Home]]
-* '''[[User's guide]]'''
+* '''[[User manual]]'''
 * [[Schema variants]]
 * Advanced
 ** [[Technical considerations]]
