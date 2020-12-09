@@ -1,4 +1,4 @@
-This guide is currently mostly just examples loosely thrown together. Before reading this, you may want to familiarize yourself with the [[schema variants|two variants of the IG JSON schema]].
+This guide is currently mostly just examples loosely thrown together. Before reading this, you may want to familiarize yourself with the [[schema variants|two variants of the IG JSON schema]]. This document is about the ''permissive'' variant.
 
 == YAML format ==
 [https://yaml.org/ YAML] is a format designed for readability and most people that aren't scared of computers won't need any special training to read YAML files. Writing them is a bit trickier, so we compiled a set of hints to help users understand the format.
@@ -110,7 +110,22 @@ indirectObject: organic farmer
 </source>
 
 === Constitutive statements ===
-...
+Properties:
+* <code>text</code> – '''required''', the text for this statement
+* <code>type</code> – '''required'''
+* <code>inversion</code> – true/false, whether the statement should be negated or not; default is false and you can omit this property if there is no negation
+* <code>constitutedEntity</code> – '''required''', component
+* <code>constitutiveFunction</code> – '''required''', component
+* <code>constitutingProperty</code> – component
+* <code>deontic</code> – component, disallowed in statements of fact
+* <code>activationCondition</code> – component
+* <code>executionConstraint</code> – component
+* <code>orElse</code> – nested statement, disallowed in statements of fact
+
+;Example
+<source lang="yaml">
+
+</source>
 
 === Nesting statements ===
 Any component can be a nested statement instead of just a plain text fragment. To do that, instead of specifying text in a component, simply describe a statement, indented by one level.
@@ -178,7 +193,13 @@ statements:
 Components are parts of statements, like <code>directObject</code> or <code>constitutedEntity</code>. They may be either simple text, nested statements (discussed above), combinations of components or (in some cases) components with properties.
 
 === Components with properties ===
-Certain types of components can have properties attached. A component can have many properties and each of these properties may have more properties (property tree).
+Certain types of components can have properties attached. These components are:
+* <code>attribute</code>
+* <code>directObject</code>
+* <code>indirectObject</code>
+* <code>constitutedEntity</code>
+* <code>constitutingProperty</code>
+A component can have many properties and each of these properties may have more properties (property tree).
 
 A component with properties is defined differently to a usual component. Instead of just text, the component is an object with two properties:
 * <code>element</code> – '''required''', the actual component text, '''without''' the properties
