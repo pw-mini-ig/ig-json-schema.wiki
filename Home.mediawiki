@@ -4,8 +4,7 @@ This schema defines a representation for [https://arxiv.org/abs/2008.08937 Insti
 
 This schema can be also used with [https://yaml.org/ YAML], which can be easily read and edited by humans.
 
-== User manual ==
-* '''[[User manual]]'''
+<big>'''[[User manual]]'''</big>
 
 == Design ==
 We had in mind two requirements:
@@ -18,3 +17,18 @@ To achieve best readability, we have opted for YAML, a superset of JSON, which c
 
 == Supported features ==
 Currently the format supports a subset of IG 2.0. Among supported features are:
+* Institutional statements and statements of fact
+* Regulative and constitutive statements
+* Logical combinations of statements
+* Statements as components (nesting)
+* Component properties, property trees
+* Logical combinations of components
+* '''Optional:''' positions and lengths of text fragments
+
+The [[User manual]] provides an overview of these features.
+
+== (Yet) unsupported features ==
+These may be implemented in the future:
+* Component labels
+* Cross-statement references (component identifiers)
+* Comments
