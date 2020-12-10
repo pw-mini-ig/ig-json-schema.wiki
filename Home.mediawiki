@@ -1,11 +1,20 @@
 '''Welcome to the ig-json-schema wiki!'''
 
-This schema defines a representation for [https://arxiv.org/abs/2008.08937 Institutional Grammar 2.0]. It uses [https://json-schema.org/ JSON Schema Draft 6], a widely used standard for validating JSON files.
+This schema defines a representation for [https://arxiv.org/abs/2008.08937 Institutional Grammar 2.0]. It uses [https://json-schema.org/ JSON Schema Draft 7], a widely used standard for validating JSON files.
 
 This schema can be also used with [https://yaml.org/ YAML], which can be easily read and edited by humans.
 
 == User manual ==
 * '''[[User manual]]'''
 
-== Design principles ==
-TODO: strict vs permissive, what is it good and bad at
+== Design ==
+We had in mind two requirements:
+# The format should be easily readable and editable for humans.
+# It should be possible to store positions of text fragments within annotated text, so that automated tools can later reuse the data.
+
+These two requirements aren't entirely compatible, text indices in any form will appear as "unnecessary clutter" to the end user. Also, editing these indices manually would be rather cumbersome. Thus, we have developed a format that depending on application can be more or less detailed. In [[Schema variants|both of these variants]] the general structure is identical, the only difference is a few additional properties.
+
+To achieve best readability, we have opted for YAML, a superset of JSON, which can be easily transformed into JSON and the other way around. YAML files can be validated using JSON Schema, which itself can be expressed both using YAML and JSON.
+
+== Supported features ==
+Currently the format supports a subset of IG 2.0. Among supported features are:
