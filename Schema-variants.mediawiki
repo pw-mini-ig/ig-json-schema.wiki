@@ -1,7 +1,7 @@
 == Schema variants ==
 IG JSON schema has two similar variants that can be more or less appropriate depending on your use case.
 
-This documentation uses mostly the permissive variant in examples, though usually a strict version is provided as well.
+The documentation uses mostly the permissive variant in examples.
 
 === Strict ===
 The '''strict''' variant explicitly states the positions of all text fragments (e.g. statements and their components). It is most suitable for exchanging data between tools. Users looking for a readable annotation format may find the strict variant too cluttered.
