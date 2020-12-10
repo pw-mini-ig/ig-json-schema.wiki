@@ -81,6 +81,8 @@ statements:
     directObject: tax return forms
 </source>
 
+Optionally the document may have a property named <code>mode</code> which can have one of two values: <code>strict</code> or <code>permissive</code> indicating the variant of the schema. The default value is <code>permissive</code>.
+
 Note that throughout this guide we will usually omit the top-level structures of a file for brevity.
 
 === Tree structure ===
@@ -105,7 +107,7 @@ Properties:
 * <code>aim</code> – '''required''', component
 * <code>directObject</code>  – component
 * <code>indirectObject</code> – component
-* <code>deontic</code> – component, disallowed in statements of fact<ref>To be consulted</ref>
+* <code>deontic</code> – component, disallowed in statements of fact
 * <code>activationCondition</code> – component
 * <code>executionConstraint</code> – component
 * <code>orElse</code> – nested statement, disallowed in statements of fact
@@ -136,6 +138,7 @@ Properties:
 ;Example
 <source lang="yaml">
 type: institutionalStatement
+text: The Council may have an advisory committee.
 constitutedEntity: The Council
 deontic: may
 constitutiveFunction: have
@@ -143,7 +146,15 @@ constitutingProperty: an advisory committee
 </source>
 
 === Nesting statements ===
-Any component can be a nested statement instead of just a plain text fragment. To do that, instead of specifying text in a component, simply describe a statement, indented by one level.
+Some components can be a nested statement instead of just a plain text fragment. These are:
+* <code>activationCondition</code>
+* <code>executionConstraint</code>
+* <code>directObject</code>
+* <code>indirectObject</code>
+* <code>aim</code>
+* <code>constitutiveFunction</code>
+
+To nest a statement, instead of specifying text in a component, simply describe a statement, indented by one level.
 
 ;Example
 <source lang="yaml">
@@ -169,13 +180,13 @@ directObject:
 </source>
 
 === Logical combinations of statements ===
-In every context where a statement may be used, one may also specify a logical combination of two or more statements. Thus, a logical combination can be used:
+In every context where a statement may be used, you can also specify a logical combination of two or more statements. Thus, a logical combination can be used:
 * in the list of <code>statements</code> at the base of the document
 * instead of a nested statement
 * in the <code>orElse</code> statement property
 * inside other logical combination of statements.
 
-Thus, you can express any multi-level logical combination of statements like "(S1 AND S2) OR (S3 XOR S4)".
+You can express any multi-level logical combination of statements like "(S1 AND S2 AND S3) OR (S4 XOR S5)".
 
 A statement combination is an object with properties:
 * <code>text</code> – '''required''', the text for this statement combination
@@ -289,6 +300,7 @@ A component combination is an object with properties:
 ;Example
 <source lang="yaml">
 type: institutionalStatement
+text: Operators and Certifiers must comply with regulations and best practices.
 attribute:
   logicalOperator: AND
   components:
