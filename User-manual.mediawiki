@@ -229,7 +229,9 @@ attribute:
 ;Example – nested statement as a property
 <source lang="yaml">
 type: institutionalStatement
-text: A certified farmer whose certification is suspended may submit a recertification request.
+text: >
+  A certified farmer whose certification is suspended by the 
+  Secretary may submit a recertification request.
 attribute:
   element: farmer
   properties:
