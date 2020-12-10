@@ -48,6 +48,17 @@ someProp: >
   Don't worry, newlines here will be interpreted as spaces.
 </source>
 
+=== Comments ===
+If you want to include some extra comment in a YAML file, you can do so by placing a <code>#</code>:
+<source lang="yaml">
+person: # A good person, I think
+  name: Alice
+  likes: Bob
+  # TODO: check whether Alice really owns a cat
+  owns: Cat
+</source>
+These comments are '''ignored''' by all automated tools.
+
 == The basics ==
 At the beginning of a document, we have two properties: <code>text</code> and <code>statements</code>. The first one contains all text in the annotated document. The second one is a list of independent statements. Each of these statements can be logical combinations of statements and can contain nested statements. Thus, you can think of them as ''trees'' and the entire document is a ''forest''.
 
