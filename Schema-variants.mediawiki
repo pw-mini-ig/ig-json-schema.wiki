@@ -4,7 +4,7 @@ IG JSON schema has two similar variants that can be more or less appropriate dep
 The documentation uses mostly the permissive variant in examples.
 
 === Strict ===
-The '''strict''' variant explicitly states the positions of all text fragments (e.g. statements and their components). It is most suitable for exchanging data between tools. Users looking for a readable annotation format may find the strict variant too cluttered.
+The '''strict''' variant explicitly states the positions of all text fragments (that is, statements, their components and properties). It is most suitable for exchanging data between tools. Users looking for a readable annotation format may find the strict variant too cluttered.
 
 ;Example component in strict mode
 <source lang="yaml">
@@ -14,8 +14,12 @@ attribute:
   length: 9
 </source>
 
+Tools producing files that follow the strict version of the schema should specify <code>mode: strict</code> at the root of the document.
+
+See also [[strict variant examples]].
+
 === Permissive ===
-The '''permissive''' variant lets you omit the <code>begin</code> and <code>length</code> properties, greatly simplifying the output. It also allows you to reduce some nodes from being complex objects to simply specifying a string (see examples below). The permissive variant of the schema can also validate the strict variant and the two can be freely mixed. This variant is most appropriate for user display. It should not be used as a format for exchanging data between tools, due to possible ambiguity and loss of data (see section ''Permissive variant ambiguity'').
+The '''permissive''' variant lets you omit the <code>begin</code> and <code>length</code> properties, greatly simplifying the output. It also allows you to reduce some nodes from being complex objects to simply specifying a string (see examples below). The two variants can be freely mixed. This variant is most appropriate for user display. It should not be used as a format for exchanging data between tools, due to possible ambiguity and loss of data (see section ''Permissive variant ambiguity'').
 
 ;Example
 Let's try to simplify the component previously written in the strict variant. By removing the <code>begin</code> and <code>length</code> properties, we get:
