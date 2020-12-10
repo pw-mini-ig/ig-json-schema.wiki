@@ -33,4 +33,4 @@ attribute: The State
 </source>
 
 === Permissive variant ambiguity ===
-...
+In rare cases, the permissive variant can be ambiguous. This can occur when a statement has a component that can reference text in more than one location. Thus, it is recommended to use only the strict variant when transferring data between tools.
