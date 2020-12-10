@@ -3,4 +3,3 @@
 * [[Schema variants]]
 * Advanced
 ** [[Strict variant examples]]
-** [[Technical considerations]]
