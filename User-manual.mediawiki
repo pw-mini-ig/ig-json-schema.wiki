@@ -6,9 +6,9 @@ This guide is currently mostly just examples loosely thrown together. Before rea
 === Sequences and mappings ===
 In YAML, there are two types of containers: sequences and mappings. '''Sequences''' maintain order and their elements don't have names. They look like this:
 <source lang="yaml">
-someList:
-  - element 1
-  - another element
+shoppingList:
+  - soy sauce
+  - tofu
 </source>
 A hyphen (<code>-</code>) indicates the beginning of a sequence element.
 
@@ -81,7 +81,7 @@ statements:
     directObject: tax return forms
 </source>
 
-Optionally this mapping may have a field named <code>mode</code> which can have one of two values: <code>strict</code> or <code>permissive</code> indicating the [[Schema variants|variant of the schema]]. The default value is <code>permissive</code>. See [[Strict variant examples]] for an example with this this field.
+Optionally this mapping may have a field named <code>mode</code> which can have one of two values: <code>strict</code> or <code>permissive</code> indicating the [[Schema variants|variant of the schema]]. The default value is <code>permissive</code>. See [[Strict variant examples]] for an example with this field.
 
 '''Note that throughout this guide we will usually omit the top-level structures of a file for brevity.'''
 
@@ -98,7 +98,7 @@ Both regulative and constitutive statements have a mandatory field <code>type</c
 * <code>institutionalStatement</code>
 * <code>statementOfFact</code>
 
-<code>type</code> does not indicate whether the statement is constitutive or regulative. That can be inferred from the components of a statement. For example, regulative statements require the <code>attribute</code> and <code>aim</code> fields, which cannot be used within a constitutive statement.
+<code>type</code> does not indicate whether the statement is constitutive or regulative. That can be inferred from the components of a statement. For example, regulative statements require the <code>attribute</code> and <code>aim</code> fields, which cannot be used within a constitutive statement, thus any statement containing these fields must regulative.
 
 === Regulative statements ===
 Fields:
@@ -227,7 +227,7 @@ Certain types of components can have properties attached. These components are:
 * <code>constitutingProperty</code>
 A component can have many properties and each of these properties may have more properties (property tree).
 
-A component with properties is defined differently to a usual component. Instead of just text, the component is a mapping with two fields:
+If you want your component to have some properties, you have to define it differently to an usual component. Instead of just text, the component is a mapping with two fields:
 * <code>element</code> – '''required''', the actual component text, '''without''' the properties
 * <code>properties</code> – '''required''', an array of properties, every property may be:
 ** simple text
