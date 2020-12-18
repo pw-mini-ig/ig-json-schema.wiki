@@ -153,8 +153,6 @@ Some components can be a nested statement instead of just a plain text fragment.
 * <code>executionConstraint</code>
 * <code>directObject</code>
 * <code>indirectObject</code>
-* <code>aim</code>
-* <code>constitutiveFunction</code>
 
 To nest a statement, instead of specifying text in a component, simply describe a statement, indented by one level.
 
@@ -184,7 +182,7 @@ directObject:
 === Logical combinations of statements ===
 In every context where a statement may be used, you can also specify a logical combination of two or more statements. Thus, a logical combination can be used:
 * in the list of <code>statements</code> at the base of the document
-* instead of a nested statement
+* as a nested statement – any component that can be a nested statement, can also be a nested combination of statements
 * in the <code>orElse</code> statement field
 * inside other logical combination of statements.
 
@@ -231,10 +229,21 @@ A component can have many properties and each of these properties may have more 
 
 A component with properties is defined differently to a usual component. Instead of just text, the component is a mapping with two fields:
 * <code>element</code> – '''required''', the actual component text, '''without''' the properties
-* <code>propertes</code> – '''required''', an array of properties, every property may be:
+* <code>properties</code> – '''required''', an array of properties, every property may be:
 ** simple text
 ** a component with properties
 ** a nested statement
+Note that the <code>properties</code> field is required and must contain at least one property. If your component does not have any properties, do not use this pattern, but rather simply specify the text in the node. So, in this case, instead of:
+<source lang="yaml">
+# INVALID!!!
+directObject:
+  element: an organic systems plan
+</source>
+please just write:
+<source lang="yaml">
+# valid
+directObject: an organic systems plan
+</source>
 
 ;Example – attribute with two properties
 <source lang="yaml">
