@@ -3,25 +3,25 @@ This guide is currently mostly just examples loosely thrown together. Before rea
 == YAML format ==
 [https://yaml.org/ YAML] is a format designed for readability and most people that aren't scared of computers won't need any special training to read YAML files. Writing them is a bit trickier, so we compiled a set of hints to help users understand the format.
 
-=== Lists and objects ===
-There are two types of containers: lists and objects. '''Lists''' maintain order and their elements don't have names. They look like this:
+=== Sequences and mappings ===
+In YAML, there are two types of containers: sequences and mappings. '''Sequences''' maintain order and their elements don't have names. They look like this:
 <source lang="yaml">
 someList:
   - element 1
   - another element
 </source>
-A hyphen (<code>-</code>) indicates the beginning of a list element.
+A hyphen (<code>-</code>) indicates the beginning of a sequence element.
 
-'''Objects''' do not maintain order and their elements have names. In other words, they are objects with some properties attached. For example:
+'''Mappings''' do not maintain order and their elements have names. You can think of them as "objects" with some named fields. For example:
 <source lang="yaml">
 person:
   name: Alice
   likes: Bob
   owns: Cat
 </source>
-Notice the lack of hyphens here. <code>name</code>, <code>likes</code> and <code>owns</code> are properties of a single object.
+Notice the lack of hyphens here. <code>name</code>, <code>likes</code> and <code>owns</code> are all fields of a single mapping that describes a person.
 
-The real fun starts when you combine the two. What if we want a list of people that are objects, like Alice?
+The real fun starts when you combine the two. What if we want a sequence of people that are mappings, like Alice?
 <source lang="yaml">
 people:
   - name: Alice
@@ -30,7 +30,7 @@ people:
   - name: Bob
     likes: Alice
 </source>
-Here <code>people</code> is an array. A hyphen marks the start of an array element. After a hyphen we have a few properties that describe this object.
+Here <code>people</code> is an sequence. A hyphen marks the start of an sequence element. After a hyphen we have a few fields that describe this mapping.
 
 === Text ===
 Text in YAML can be simply put into the file without any special treatment. In some cases, for example when your text contains special characters like "#", the text has to be put inside double (" ") or single (' ') quotes.
@@ -60,7 +60,7 @@ person: # A good person, I think
 These comments are '''ignored''' by all automated tools.
 
 == The basics ==
-At the beginning of a document, we have two properties: <code>text</code> and <code>statements</code>. The first one contains all text in the annotated document. The second one is a list of independent statements. Each of these statements can be logical combinations of statements and can contain nested statements. Thus, you can think of them as ''trees'' and the entire document is a ''forest''.
+At the beginning of a document, there is a mapping with two mandatory fields: <code>text</code> and <code>statements</code>. The first one contains all text in the annotated document. The second one is a list of independent statements. Each of these statements can be logical combinations of statements and can contain nested statements. Thus, you can think of them as ''trees'' and the entire document is a ''forest''.
 
 ;Example
 <source lang="yaml">
@@ -81,9 +81,9 @@ statements:
     directObject: tax return forms
 </source>
 
-Optionally the document may have a property named <code>mode</code> which can have one of two values: <code>strict</code> or <code>permissive</code> indicating the variant of the schema. The default value is <code>permissive</code>.
+Optionally this mapping may have a field named <code>mode</code> which can have one of two values: <code>strict</code> or <code>permissive</code> indicating the [[Schema variants|variant of the schema]]. The default value is <code>permissive</code>. See [[Strict variant examples]] for an example with this this field.
 
-Note that throughout this guide we will usually omit the top-level structures of a file for brevity.
+'''Note that throughout this guide we will usually omit the top-level structures of a file for brevity.'''
 
 === Tree structure ===
 IG JSON schema represents a '''tree'''. Any component of a statement '''must''' be entirely within its statement. The same applies to nested statements, they must be entirely entailed by their ''parents''. To ensure the tree structure is maintained, pay special attention to whether component's texts are contained in their parent's text.
@@ -91,18 +91,20 @@ IG JSON schema represents a '''tree'''. Any component of a statement '''must''' 
 Attempting to break this constraint will make the document unreadable for machines.
 
 == Statements ==
-In YAML terms, statements are objects with properties.
+In YAML terms, statements are mappings.
 
 === Institutional statements vs statements of fact ===
-Both regulative and constitutive statements have a mandatory property <code>type</code> that specifies whether this is an institutional statement or a statement of fact. This property can have either of two values:
+Both regulative and constitutive statements have a mandatory field <code>type</code> that specifies whether this is an institutional statement or a statement of fact. This field can have either of two values:
 * <code>institutionalStatement</code>
 * <code>statementOfFact</code>
 
+<code>type</code> does not indicate whether the statement is constitutive or regulative. That can be inferred from the components of a statement. For example, regulative statements require the <code>attribute</code> and <code>aim</code> fields, which cannot be used within a constitutive statement.
+
 === Regulative statements ===
-Properties:
+Fields:
 * <code>text</code> – '''required''', the text for this statement
 * <code>type</code> – '''required'''
-* <code>inversion</code> – true/false, whether the statement should be negated or not; default is false and you can omit this property if there is no negation
+* <code>inversion</code> – true/false, whether the statement should be negated or not; default is false and you can omit this field if there is no negation
 * <code>attribute</code> – '''required''', component
 * <code>aim</code> – '''required''', component
 * <code>directObject</code>  – component
@@ -123,10 +125,10 @@ indirectObject: organic farmer
 </source>
 
 === Constitutive statements ===
-Properties:
+Fields:
 * <code>text</code> – '''required''', the text for this statement
 * <code>type</code> – '''required'''
-* <code>inversion</code> – true/false, whether the statement should be negated or not; default is false and you can omit this property if there is no negation
+* <code>inversion</code> – true/false, whether the statement should be negated or not; default is false and you can omit this field if there is no negation
 * <code>constitutedEntity</code> – '''required''', component
 * <code>constitutiveFunction</code> – '''required''', component
 * <code>constitutingProperty</code> – component
@@ -183,15 +185,15 @@ directObject:
 In every context where a statement may be used, you can also specify a logical combination of two or more statements. Thus, a logical combination can be used:
 * in the list of <code>statements</code> at the base of the document
 * instead of a nested statement
-* in the <code>orElse</code> statement property
+* in the <code>orElse</code> statement field
 * inside other logical combination of statements.
 
 You can express any multi-level logical combination of statements like "(S1 AND S2 AND S3) OR (S4 XOR S5)".
 
-A statement combination is an object with properties:
+A statement combination is a mapping with fields:
 * <code>text</code> – '''required''', the text for this statement combination
 * <code>logicalOperator</code> – '''required''', one of: <code>AND</code>, <code>OR</code>, <code>XOR</code>
-* <code>inversion</code> – true/false, whether the combination should be negated or not; default is false and you can omit this property if there is no negation
+* <code>inversion</code> – true/false, whether the combination should be negated or not; default is false and you can omit this field if there is no negation
 * <code>statements</code> –  '''required''', an array of at least two statements
 * <code>orElse</code> – nested statement
 
@@ -227,7 +229,7 @@ Certain types of components can have properties attached. These components are:
 * <code>constitutingProperty</code>
 A component can have many properties and each of these properties may have more properties (property tree).
 
-A component with properties is defined differently to a usual component. Instead of just text, the component is an object with two properties:
+A component with properties is defined differently to a usual component. Instead of just text, the component is a mapping with two fields:
 * <code>element</code> – '''required''', the actual component text, '''without''' the properties
 * <code>propertes</code> – '''required''', an array of properties, every property may be:
 ** simple text
@@ -293,7 +295,7 @@ directObject: revocation proceedings
 
 === Logical combinations of components ===
 Similarly to statements, components can be combined logically. A logical component combination can be used in any context where a component may be used.
-A component combination is an object with properties:
+A component combination is a mapping with fields:
 * <code>logicalOperator</code> – '''required''', one of: <code>AND</code>, <code>OR</code>, <code>XOR</code>
 * <code>components</code> –  '''required''', an array of at least two components
 
