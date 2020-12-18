@@ -19,15 +19,15 @@ Tools producing files that follow the strict version of the schema should specif
 See also [[strict variant examples]].
 
 === Permissive ===
-The '''permissive''' variant lets you omit the <code>begin</code> and <code>length</code> properties, greatly simplifying the output. It also allows you to reduce some nodes from being complex objects to simply specifying a string (see examples below). The two variants can be freely mixed. This variant is most appropriate for user display. It should not be used as a format for exchanging data between tools, due to possible ambiguity and loss of data (see section ''Permissive variant ambiguity'').
+The '''permissive''' variant lets you omit the <code>begin</code> and <code>length</code> fields, greatly simplifying the output. It also allows you to reduce some nodes from being mappings to simply specifying a string (see examples below). The two variants can be freely mixed. This variant is most appropriate for user display. It should not be used as a format for exchanging data between tools that aim to preserve text span positions, due to possible ambiguity and loss of data (see section ''Permissive variant ambiguity'').
 
 ;Example
-Let's try to simplify the component previously written in the strict variant. By removing the <code>begin</code> and <code>length</code> properties, we get:
+Let's try to simplify the component previously written in the strict variant. By removing the <code>begin</code> and <code>length</code> fields, we get:
 <source lang="yaml">
 attribute:
   text: The State
 </source>
-This is a valid structure in the permissive variant, but we can do better by removing the text property as well:
+This is a valid structure in the permissive variant, but we can do better by removing the <code>text</code> field as well:
 <source lang="yaml">
 attribute: The State
 </source>
