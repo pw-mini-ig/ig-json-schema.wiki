@@ -254,9 +254,9 @@ attribute:
   properties:
     - Certified
     - organic
-  deontic: must
-  aim: submit
-  directObject: an organic systems plan
+deontic: must
+aim: submit
+directObject: an organic systems plan
 </source>
 
 ;Example – nested statement as a property
@@ -294,7 +294,8 @@ attribute:
     - element: who believe
       properties:
         - type: statementOfFact
-          attribute: a certified operation
+          text: that an operation has violated the Act
+          attribute: an operation
           aim: has violated
           directObject: the Act
 deontic: may
