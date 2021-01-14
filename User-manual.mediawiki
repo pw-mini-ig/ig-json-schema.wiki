@@ -326,3 +326,5 @@ directObject:
     - regulations
     - best practices
 </source>
+
+For components that can be nested statements, statements may be "children" in a component combination. That means you mix nested statements and components in a combination.
